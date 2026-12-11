@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 const root=fileURLToPath(new URL('.',import.meta.url)),repo=path.dirname(root),dist=path.join(root,'dist');
 await rm(dist,{recursive:true,force:true});await mkdir(dist,{recursive:true});
-for(const name of ['index.html','styles.css','visual.js','assets/fonts','assets/portfolio'])await cp(path.join(root,name),path.join(dist,name),{recursive:true});
+for(const name of ['index.html','styles.css','visual.js','assets/fonts','assets/portfolio','rv-map-policy'])await cp(path.join(root,name),path.join(dist,name),{recursive:true});
 // Preserve complete legacy exhibit and its original paper/slides. The large video is served from a dedicated R2 object at the same URL.
 for(const name of ['explo','stackoverflow','react-gradient-color-picker','images/portfolio','favicon.ico'])await cp(path.join(repo,name),path.join(dist,name),{recursive:true,filter:src=>src!==path.join(repo,'explo/video.mp4')});
 let exhibit=await readFile(path.join(dist,'explo/index.html'),'utf8');
